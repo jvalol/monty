@@ -177,6 +177,24 @@ impl Default for Monty {
 }
 
 impl Game for Monty {
+    /// The staged shot this game reads for itself.
+    ///
+    /// Declared because spec 0109 stops a run before the window on an option
+    /// nothing declares. This one had been stopping since 2026-11-19 and
+    /// nothing said so: `./refresh-screenshots` threw the status away and
+    /// reported the picture as the one it already was.
+    fn options(&self) -> blitzkit::Options {
+        blitzkit::Options {
+            says: "",
+            each: &[blitzkit::Asked {
+                name: "--screenshot",
+                also: "",
+                takes: "",
+                says: "stage the shot this game's readme uses, and stop",
+            }],
+        }
+    }
+
     fn load(&mut self, renderer: &mut Renderer) {
         self.panel = Some(renderer.add_mesh(&MeshData::cube()));
         self.ball = Some(renderer.add_mesh(&MeshData::sphere(20, 14)));
