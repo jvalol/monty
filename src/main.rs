@@ -329,7 +329,7 @@ impl Game for Monty {
         };
 
         camera.position = doors::eye();
-        camera.target = doors::looked_at();
+        camera.look_at(doors::looked_at());
 
         scene.light.direction = vec3(-0.25, -0.9, -0.35).normalize();
         scene.light.intensity = 0.75;
